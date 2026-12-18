@@ -25,6 +25,7 @@
     .progress { height:7px; background:#f1ddec; border-radius:99px; overflow:hidden; margin:0 0 24px; }
     .progress span { display:block; height:100%; width:0; background:linear-gradient(90deg,#ff83b9,#a875d6); border-radius:99px; transition:width .35s ease; }
     .question-number { color:#b16cac; font-size:13px; font-weight:800; margin-bottom:8px; }
+    .question-photo { display:block; width:100%; max-height:310px; object-fit:cover; object-position:center 42%; border-radius:18px; margin:0 0 17px; box-shadow:0 8px 24px rgba(86,43,91,.16); }
     h2 { font-size:clamp(20px,5.5vw,25px); line-height:1.3; margin:0 0 19px; color:#55365d; }
     .answers { display:grid; gap:11px; }
     .answer {
@@ -66,7 +67,8 @@
       </header>
       <div class="progress" aria-label="Прогресс викторины"><span id="progress"></span></div>
       <div id="quiz">
-        <div class="question-number" id="questionNumber">ВОПРОС 1 ИЗ 2</div>
+        <div class="question-number" id="questionNumber">ВОПРОС 1 ИЗ 3</div>
+        <img class="question-photo" id="questionPhoto" src="" alt="Наша фотография" hidden />
         <h2 id="questionText">Сколько дней мы встречаемся?</h2>
         <div class="answers" id="answers">
           <button class="answer" type="button" data-index="0">198</button>
@@ -99,6 +101,13 @@
       options: ['Зайка', 'Солнышко', 'Малышка', 'Милашка'],
       correct: 1,
       praise: 'Правильно! Ты самая лучшая девушка на свете! ❤️'
+    },
+    {
+      text: 'Когда была сделана эта фотография?',
+      options: ['12 августа', '13 августа', '14 августа'],
+      correct: 1,
+      praise: 'Да! Ты угадала! ❤️',
+      photo: 'photo-august.webp'
     }
   ];
 
@@ -106,6 +115,7 @@
   let solved = false;
   const questionText = document.getElementById('questionText');
   const questionNumber = document.getElementById('questionNumber');
+  const questionPhoto = document.getElementById('questionPhoto');
   const answers = document.getElementById('answers');
   const feedback = document.getElementById('feedback');
   const nextButton = document.getElementById('nextButton');
@@ -118,6 +128,8 @@
     solved = false;
     questionNumber.textContent = `ВОПРОС ${current + 1} ИЗ ${questions.length}`;
     questionText.textContent = q.text;
+    if (q.photo) { questionPhoto.src = q.photo; questionPhoto.hidden = false; }
+    else { questionPhoto.hidden = true; questionPhoto.removeAttribute('src'); }
     answers.innerHTML = '';
     feedback.textContent = '';
     feedback.className = 'feedback';
@@ -149,9 +161,14 @@
     [...answers.children].forEach((item) => { item.disabled = true; });
     feedback.textContent = q.praise;
     feedback.className = 'feedback good';
-    nextButton.textContent = current === questions.length - 1 ? 'Завершить ❤️' : 'Дальше ❤️';
-    nextButton.classList.add('show');
     progress.style.width = `${((current + 1) / questions.length) * 100}%`;
+    if (current === questions.length - 1) {
+      feedback.textContent = q.praise + ' Сейчас откроется моё послание…';
+      window.setTimeout(() => { window.location.href = 'message.html'; }, 1700);
+      return;
+    }
+    nextButton.textContent = 'Дальше ❤️';
+    nextButton.classList.add('show');
   }
 
   nextButton.addEventListener('click', () => {

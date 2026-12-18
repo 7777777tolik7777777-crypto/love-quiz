@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#c66acb" />
+  <title>Для тебя, моя зая ❤️</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:20px 14px;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#55365d;background:linear-gradient(135deg,rgba(74,31,91,.66),rgba(213,91,157,.5)),url('cats-collage.png') center/cover fixed}
+    .card{width:min(100%,560px);padding:clamp(20px,5vw,34px);border:1px solid rgba(255,255,255,.6);border-radius:28px;background:rgba(255,248,255,.93);box-shadow:0 18px 60px rgba(55,20,66,.3);text-align:center;backdrop-filter:blur(12px)}
+    .eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#a45a9e;font-weight:800}
+    .photo{display:block;width:100%;max-height:430px;object-fit:cover;object-position:center 40%;margin:16px auto 22px;border-radius:20px;box-shadow:0 10px 28px rgba(86,43,91,.2)}
+    h1{font-size:clamp(25px,7vw,36px);line-height:1.18;color:#a04491;margin:0 0 16px}
+    .message{font-size:clamp(17px,4.5vw,20px);line-height:1.65;color:#765779;margin:0}
+    .heart{font-size:32px;margin-top:18px;animation:pulse 1.2s infinite}
+    @keyframes pulse{50%{transform:scale(1.16)}}
+    @media(max-width:480px){body{background-attachment:scroll}.card{border-radius:23px}.photo{max-height:360px}}
+    @media(prefers-reduced-motion:reduce){.heart{animation:none}}
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="eyebrow">От всего сердца ♡</div>
+    <img class="photo" src="photo-august.webp" alt="Наша фотография от 13 августа" />
+    <h1>Моя любимая зая ❤️</h1>
+    <p class="message">Я всё ещё помню твой невероятный взгляд, твою прекрасную кожу. Зая, ты была просто прекрасна. Я очень сильно жду, когда мы будем рядом.</p>
+    <div class="heart">💕</div>
+  </main>
+</body>
+</html>
