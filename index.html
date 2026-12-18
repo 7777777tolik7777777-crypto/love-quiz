@@ -11,8 +11,9 @@
     body {
       margin:0; min-height:100vh; min-height:100svh; display:grid; place-items:center;
       padding:22px 14px; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      color:var(--ink); background:linear-gradient(135deg,rgba(74,31,91,.58),rgba(213,91,157,.42)),url('cats-collage.png') center 38%/cover fixed;
+      color:var(--ink); background:transparent; isolation:isolate;
     }
+    #wallpaper { position:fixed; inset:0; z-index:-1; pointer-events:none; background-color:#8b548f; background-image:linear-gradient(135deg,rgba(74,31,91,.58),rgba(213,91,157,.42)),url('cats-collage.png'); background-position:center,center 38%; background-size:cover,cover; background-repeat:no-repeat,no-repeat; }
     .wrap { width:min(100%,520px); }
     .card {
       position:relative; overflow:hidden; padding:clamp(22px,6vw,36px); border:1px solid rgba(255,255,255,.55);
@@ -58,11 +59,12 @@
     .heart { font-size:27px; margin-top:13px; animation:pulse 1.2s infinite; }
     @keyframes pulse { 50% { transform:scale(1.18); } }
     .footer { text-align:center; color:rgba(255,255,255,.9); font-size:12px; margin-top:14px; text-shadow:0 1px 5px #5a2a65; }
-    @media (max-width:480px) { body { padding:14px 10px; background-attachment:scroll; } .card { border-radius:23px; } .answer { padding:14px; } }
+    @media (max-width:480px) { body { padding:14px 10px; } .card { border-radius:23px; } .answer { padding:14px; } }
     @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none!important; transition:none!important; } }
   </style>
 </head>
 <body>
+  <div id="wallpaper" aria-hidden="true"></div>
   <main class="wrap">
     <section class="card" aria-live="polite">
       <section class="intro" id="intro">
@@ -106,6 +108,7 @@
   document.getElementById('startButton').addEventListener('click', () => {
     intro.hidden = true;
     quizStage.hidden = false;
+    renderQuestion();
   });
 
   const questions = [
@@ -135,6 +138,7 @@
 
   let current = 0;
   let solved = false;
+  const wallpaper = document.getElementById('wallpaper');
   const questionText = document.getElementById('questionText');
   const questionNumber = document.getElementById('questionNumber');
   const questionPhoto = document.getElementById('questionPhoto');
@@ -147,7 +151,10 @@
 
   function renderQuestion() {
     const q = questions[current];
-    document.body.style.backgroundImage = `linear-gradient(135deg,rgba(74,31,91,.58),rgba(213,91,157,.42)),url('${q.background}')`;
+    wallpaper.style.backgroundImage = `linear-gradient(135deg,rgba(74,31,91,.58),rgba(213,91,157,.42)),url('${q.background}?v=20261218-${current + 1}')`;
+    wallpaper.style.backgroundPosition = 'center, center';
+    wallpaper.style.backgroundSize = 'cover, cover';
+    wallpaper.style.backgroundRepeat = 'no-repeat, no-repeat';
     solved = false;
     questionNumber.textContent = `ВОПРОС ${current + 1} ИЗ ${questions.length}`;
     questionText.textContent = q.text;
