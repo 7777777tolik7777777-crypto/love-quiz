@@ -113,20 +113,23 @@
       text: 'Сколько дней мы встречаемся?',
       options: ['198', '232', '217', '243'],
       correct: 1,
-      praise: 'Умница! Ты большая молодец! ❤️'
+      praise: 'Умница! Ты большая молодец! ❤️',
+      background: 'cats-purple.png'
     },
     {
       text: 'Как чаще всего я тебя называл?',
       options: ['Зайка', 'Солнышко', 'Малышка', 'Милашка'],
       correct: 1,
-      praise: 'Правильно! Ты самая лучшая девушка на свете! ❤️'
+      praise: 'Правильно! Ты самая лучшая девушка на свете! ❤️',
+      background: 'kittens-hearts.jpg'
     },
     {
       text: 'Когда была сделана эта фотография?',
       options: ['12 августа', '13 августа', '14 августа'],
       correct: 1,
       praise: 'Да! Ты угадала! ❤️',
-      photo: 'photo-august.webp'
+      photo: 'photo-august.webp',
+      background: 'cats-cuddle.webp'
     }
   ];
 
@@ -144,6 +147,7 @@
 
   function renderQuestion() {
     const q = questions[current];
+    document.body.style.backgroundImage = `linear-gradient(135deg,rgba(74,31,91,.58),rgba(213,91,157,.42)),url('${q.background}')`;
     solved = false;
     questionNumber.textContent = `ВОПРОС ${current + 1} ИЗ ${questions.length}`;
     questionText.textContent = q.text;
