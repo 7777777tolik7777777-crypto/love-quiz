@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#c66acb" />
+  <title>Маленькая викторина для тебя ❤️</title>
+  <style>
+    :root { --pink:#ff77b7; --purple:#9b63c7; --ink:#492d50; }
+    * { box-sizing:border-box; }
+    body {
+      margin:0; min-height:100vh; min-height:100svh; display:grid; place-items:center;
+      padding:22px 14px; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color:var(--ink); background:linear-gradient(135deg,rgba(74,31,91,.58),rgba(213,91,157,.42)),url('assets/cats-collage.png') center 38%/cover fixed;
+    }
+    .wrap { width:min(100%,520px); }
+    .card {
+      position:relative; overflow:hidden; padding:clamp(22px,6vw,36px); border:1px solid rgba(255,255,255,.55);
+      border-radius:28px; background:rgba(255,248,255,.91); box-shadow:0 18px 60px rgba(55,20,66,.28); backdrop-filter:blur(12px);
+    }
+    .top { text-align:center; margin-bottom:22px; }
+    .eyebrow { font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:#a45a9e; font-weight:800; }
+    h1 { margin:8px 0 7px; font-size:clamp(25px,7vw,34px); line-height:1.15; color:#8b438c; }
+    .subtitle { margin:0; color:#8d718e; font-size:14px; }
+    .progress { height:7px; background:#f1ddec; border-radius:99px; overflow:hidden; margin:0 0 24px; }
+    .progress span { display:block; height:100%; width:0; background:linear-gradient(90deg,#ff83b9,#a875d6); border-radius:99px; transition:width .35s ease; }
+    .question-number { color:#b16cac; font-size:13px; font-weight:800; margin-bottom:8px; }
+    h2 { font-size:clamp(20px,5.5vw,25px); line-height:1.3; margin:0 0 19px; color:#55365d; }
+    .answers { display:grid; gap:11px; }
+    .answer {
+      width:100%; border:2px solid #f0d9ed; border-radius:16px; background:rgba(255,255,255,.83); color:#624567;
+      padding:14px 16px; text-align:left; font:600 16px inherit; font-size:16px; cursor:pointer; transition:.18s ease;
+    }
+    .answer:hover:not(:disabled) { transform:translateY(-1px); border-color:#d89bd2; background:#fff5fc; }
+    .answer:focus-visible, .next:focus-visible { outline:3px solid #7044a0; outline-offset:3px; }
+    .answer.wrong { border-color:#e35a72; background:#ffe5e9; color:#a32642; }
+    .answer.correct { border-color:#42b883; background:#e1f8ed; color:#16734c; }
+    .answer:disabled { cursor:default; }
+    .feedback { min-height:28px; margin:15px 0 4px; font-weight:700; text-align:center; font-size:14px; }
+    .feedback.bad { color:#c23855; } .feedback.good { color:#168354; }
+    .next {
+      display:none; width:100%; margin-top:13px; border:0; border-radius:16px; padding:15px 18px; color:white;
+      background:linear-gradient(100deg,#ef75ad,#9a68c9); font-size:16px; font-weight:800; cursor:pointer;
+      box-shadow:0 8px 20px rgba(177,89,167,.25);
+    }
+    .next.show { display:block; }
+    .next:hover { filter:brightness(1.05); transform:translateY(-1px); }
+    .ending { text-align:center; padding:8px 0 2px; }
+    .ending img { width:min(100%,260px); aspect-ratio:1/1; object-fit:cover; border-radius:22px; box-shadow:0 10px 28px rgba(86,43,91,.2); }
+    .ending h2 { color:#a04491; margin:18px 0 8px; }
+    .ending p { color:#805f83; line-height:1.5; margin:0; }
+    .heart { font-size:27px; margin-top:13px; animation:pulse 1.2s infinite; }
+    @keyframes pulse { 50% { transform:scale(1.18); } }
+    .footer { text-align:center; color:rgba(255,255,255,.9); font-size:12px; margin-top:14px; text-shadow:0 1px 5px #5a2a65; }
+    @media (max-width:480px) { body { padding:14px 10px; background-attachment:scroll; } .card { border-radius:23px; } .answer { padding:14px; } }
+    @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none!important; transition:none!important; } }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="card" aria-live="polite">
+      <header class="top">
+        <div class="eyebrow">Только для тебя ♡</div>
+        <h1>Наша маленькая викторина</h1>
+        <p class="subtitle">Проверим, как хорошо ты знаешь нашу историю</p>
+      </header>
+      <div class="progress" aria-label="Прогресс викторины"><span id="progress"></span></div>
+      <div id="quiz">
+        <div class="question-number" id="questionNumber">ВОПРОС 1 ИЗ 2</div>
+        <h2 id="questionText">Сколько дней мы встречаемся?</h2>
+        <div class="answers" id="answers">
+          <button class="answer" type="button" data-index="0">198</button>
+          <button class="answer" type="button" data-index="1">232</button>
+          <button class="answer" type="button" data-index="2">217</button>
+          <button class="answer" type="button" data-index="3">243</button>
+        </div>
+        <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
+        <button class="next" id="nextButton" type="button">Продолжить ❤️</button>
+      </div>
+      <div class="ending" id="ending" hidden>
+        <img src="assets/cats-kiss.webp" alt="Два котика нежно обнимаются" />
+        <h2>Ты самая лучшая девушка на свете!</h2>
+        <p>Я очень счастлив, что мы есть друг у друга. ❤️</p>
+        <div class="heart">💕</div>
+      </div>
+    </section>
+    <div class="footer">Сделано с любовью ❤️</div>
+  </main>
+<script>
+  const questions = [
+    {
+      text: 'Сколько дней мы встречаемся?',
+      options: ['198', '232', '217', '243'],
+      correct: 1,
+      praise: 'Умница! Ты большая молодец! ❤️'
+    },
+    {
+      text: 'Как чаще всего я тебя называл?',
+      options: ['Зайка', 'Солнышко', 'Малышка', 'Милашка'],
+      correct: 1,
+      praise: 'Правильно! Ты самая лучшая девушка на свете! ❤️'
+    }
+  ];
+
+  let current = 0;
+  let solved = false;
+  const questionText = document.getElementById('questionText');
+  const questionNumber = document.getElementById('questionNumber');
+  const answers = document.getElementById('answers');
+  const feedback = document.getElementById('feedback');
+  const nextButton = document.getElementById('nextButton');
+  const progress = document.getElementById('progress');
+  const quiz = document.getElementById('quiz');
+  const ending = document.getElementById('ending');
+
+  function renderQuestion() {
+    const q = questions[current];
+    solved = false;
+    questionNumber.textContent = `ВОПРОС ${current + 1} ИЗ ${questions.length}`;
+    questionText.textContent = q.text;
+    answers.innerHTML = '';
+    feedback.textContent = '';
+    feedback.className = 'feedback';
+    nextButton.classList.remove('show');
+    progress.style.width = `${(current / questions.length) * 100}%`;
+
+    q.options.forEach((option, index) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'answer';
+      button.textContent = `${index + 1}) ${option}`;
+      button.addEventListener('click', () => chooseAnswer(index, button));
+      answers.appendChild(button);
+    });
+  }
+
+  function chooseAnswer(index, button) {
+    if (solved) return;
+    const q = questions[current];
+    if (index !== q.correct) {
+      button.classList.add('wrong');
+      button.disabled = true;
+      feedback.textContent = 'Не совсем 😊 Попробуй ещё раз!';
+      feedback.className = 'feedback bad';
+      return;
+    }
+    solved = true;
+    button.classList.add('correct');
+    [...answers.children].forEach((item) => { item.disabled = true; });
+    feedback.textContent = q.praise;
+    feedback.className = 'feedback good';
+    nextButton.textContent = current === questions.length - 1 ? 'Завершить ❤️' : 'Дальше ❤️';
+    nextButton.classList.add('show');
+    progress.style.width = `${((current + 1) / questions.length) * 100}%`;
+  }
+
+  nextButton.addEventListener('click', () => {
+    if (!solved) return;
+    if (current < questions.length - 1) {
+      current++;
+      renderQuestion();
+    } else {
+      quiz.hidden = true;
+      ending.hidden = false;
+      progress.style.width = '100%';
+    }
+  });
+
+  renderQuestion();
+</script>
+</body>
+</html>
