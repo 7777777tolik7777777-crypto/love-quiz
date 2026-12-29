@@ -2,32 +2,32 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#211827">
+<meta name="theme-color" content="#f7c5d5">
 <title>8 месяцев — 8 шагов к моему сердцу</title>
 <style>
-:root{--bg:#211827;--rose:#f4a8bd;--cream:#fff2e9;--muted:#cbb9c5}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--cream);font-family:Georgia,'Times New Roman',serif;background:radial-gradient(ellipse at 50% 0%,#63394f 0,#352437 38%,#211827 78%);padding:26px 16px 60px}
+:root{--bg:#fff0f5;--rose:#e879a5;--cream:#713b53;--muted:#a96d86}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--cream);font-family:Georgia,'Times New Roman',serif;background:radial-gradient(ellipse at 50% 0%,#ffe0eb 0,#fff0f5 48%,#f9d5e3 100%);padding:26px 16px 60px}
 main{max-width:680px;margin:auto}.eyebrow{text-align:center;color:var(--rose);letter-spacing:3px;text-transform:uppercase;font:11px Arial,sans-serif}
 h1{text-align:center;font-size:clamp(34px,8vw,54px);font-weight:normal;line-height:1.08;margin:18px 0 12px}
 .sub{text-align:center;color:var(--muted);font:15px/1.6 Arial,sans-serif;max-width:480px;margin:0 auto 28px}
 .heart{color:var(--rose);text-align:center;font-size:28px;margin:10px}
-.progress{height:5px;border-radius:10px;background:#ffffff20;margin:24px 0 10px;overflow:hidden}.bar{height:100%;width:0;background:linear-gradient(90deg,#d8799d,#ffd3dc);transition:width .4s}
+.progress{height:5px;border-radius:10px;background:#e8a9c220;margin:24px 0 10px;overflow:hidden}.bar{height:100%;width:0;background:linear-gradient(90deg,#e879a5,#ffc2d8);transition:width .4s}
 .count{text-align:center;color:var(--muted);font:12px Arial,sans-serif;margin-bottom:20px}
-.stages{display:grid;gap:12px}.stage{width:100%;text-align:left;color:var(--cream);background:#ffffff0b;border:1px solid #ffffff20;border-radius:17px;padding:17px;display:flex;align-items:center;gap:14px;font:inherit;cursor:pointer;transition:.2s}.stage:not(:disabled):active{transform:scale(.985)}.stage:disabled{opacity:.42;cursor:not-allowed}
-.num{width:38px;height:38px;flex:none;border-radius:50%;display:grid;place-items:center;background:#f4a8bd20;color:var(--rose);font:14px Arial,sans-serif}.stage strong{display:block;font-size:18px;font-weight:normal;margin-bottom:4px}.stage small{color:var(--muted);font:12px Arial,sans-serif}.lock{margin-left:auto;color:var(--rose)}
-.panel{display:none;margin-top:18px;border:1px solid #f4a8bd55;background:#2c1f2dcc;border-radius:20px;padding:24px 20px;animation:up .35s ease}.panel.show{display:block}.panel h2{text-align:center;font-weight:normal;font-size:27px;color:var(--rose)}.panel p{font-size:17px;line-height:1.65;text-align:center}.next{display:block;margin:22px auto 0;border:0;border-radius:30px;padding:13px 24px;background:var(--rose);color:#281b24;font:bold 14px Arial,sans-serif;cursor:pointer}
-footer{text-align:center;color:#a991a0;font:12px Arial,sans-serif;margin-top:34px}
+.stages{display:grid;gap:12px}.stage{width:100%;text-align:left;color:var(--cream);background:#fff9fc;border:1px solid #efbfd0;border-radius:17px;padding:17px;display:flex;align-items:center;gap:14px;font:inherit;cursor:pointer;transition:.2s}.stage:not(:disabled):active{transform:scale(.985)}.stage:disabled{opacity:.42;cursor:not-allowed}
+.num{width:38px;height:38px;flex:none;border-radius:50%;display:grid;place-items:center;background:#f7d8e4;color:var(--rose);font:14px Arial,sans-serif}.stage strong{display:block;font-size:18px;font-weight:normal;margin-bottom:4px}.stage small{color:var(--muted);font:12px Arial,sans-serif}.lock{margin-left:auto;color:var(--rose)}
+.panel{display:none;margin-top:18px;border:1px solid #efb4ca;background:#fff9fc;border-radius:20px;padding:24px 20px;animation:up .35s ease}.panel.show{display:block}.panel h2{text-align:center;font-weight:normal;font-size:27px;color:var(--rose)}.panel p{font-size:17px;line-height:1.65;text-align:center}.next{display:block;margin:22px auto 0;border:0;border-radius:30px;padding:13px 24px;background:var(--rose);color:#ffffff;font:bold 14px Arial,sans-serif;cursor:pointer}
+footer{text-align:center;color:#b77d96;font:12px Arial,sans-serif;margin-top:34px}
 @keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 </style></head>
 <body><main>
-<div class="eyebrow">только для тебя, моё солнышко</div>
+<div class="eyebrow">только для тебя, моя зайка</div>
 <h1>8 месяцев<br>с тобой ❤️</h1>
 <p class="sub">Я приготовил для тебя маленькое путешествие по нашей истории. Восемь шагов, восемь частичек моего сердца. Не торопись — это всё для тебя.</p>
 <div class="heart">♡ ✦ ♡</div>
 <div class="progress"><div class="bar" id="bar"></div></div><div class="count" id="count">Пройдено 0 из 8 шагов</div>
 <section class="stages" id="stages"></section>
 <section class="panel" id="panel"><div class="eyebrow" id="stepLabel"></div><h2 id="stepTitle"></h2><p id="stepText"></p><button class="next" id="next">Я прочитала ❤️</button></section>
-<footer>сделано с любовью. для самой особенной девушки.</footer>
+<footer>сделано с любовью. для моей самой особенной зайки.</footer>
 </main>
 <script>
 const names=['Наше начало','Первые воспоминания','Мои любимые слова','То, что я помню','Даже на расстоянии','Восемь месяцев','Наше завтра','Самое главное'];
